@@ -1,0 +1,209 @@
+{
+  "tabela": "059",
+  "mostrar_precos": true,
+  "desconto_revenda": 0.4,
+  "desconto_revenda_nome": "Revenda · campanha Jundiaí e região",
+  "faturamento_minimo": 1000,
+  "pagamento": [
+    {
+      "id": "avista",
+      "nome": "À vista (antecipado) com 2,2% de desconto",
+      "desconto": 0.022,
+      "minimo": 1000
+    },
+    {
+      "id": "21ddl",
+      "nome": "Boleto 21 DDL",
+      "desconto": 0,
+      "minimo": 1000
+    },
+    {
+      "id": "28ddl",
+      "nome": "Boleto 28 DDL",
+      "desconto": 0,
+      "minimo": 1500
+    }
+  ],
+  "frete": {
+    "origem": "Fábrica STRAHL · São Paulo (SP)",
+    "cif_gratis": [
+      {
+        "grupo": "Tomadas e Plugues",
+        "minimo": 2000,
+        "categorias": [
+          "Tomadas e Plugues",
+          "Plugue Fixo",
+          "Mining Block",
+          "Tomada Modelo Alemão"
+        ]
+      },
+      {
+        "grupo": "Caixas de Medição",
+        "minimo": 5000,
+        "categorias": [
+          "Caixas de Medição"
+        ]
+      }
+    ],
+    "_tarifa_A_CONFIRMAR": "Estimativa para pedidos abaixo do mínimo de frete grátis: base + R$/km (distância aproximada da fábrica). Ajuste com a transportadora.",
+    "tarifa": {
+      "base": 90,
+      "por_km": 1.8,
+      "minimo": 150
+    },
+    "cidades": [
+      {
+        "nome": "Jundiaí",
+        "km": 60
+      },
+      {
+        "nome": "Várzea Paulista",
+        "km": 65
+      },
+      {
+        "nome": "Campo Limpo Paulista",
+        "km": 62
+      },
+      {
+        "nome": "Jarinu",
+        "km": 70
+      },
+      {
+        "nome": "Itupeva",
+        "km": 75
+      },
+      {
+        "nome": "Louveira",
+        "km": 75
+      },
+      {
+        "nome": "Vinhedo",
+        "km": 80
+      },
+      {
+        "nome": "Valinhos",
+        "km": 90
+      },
+      {
+        "nome": "Itatiba",
+        "km": 80
+      },
+      {
+        "nome": "Morungaba",
+        "km": 95
+      },
+      {
+        "nome": "Cabreúva",
+        "km": 75
+      },
+      {
+        "nome": "Cajamar",
+        "km": 45
+      },
+      {
+        "nome": "Pirapora do Bom Jesus",
+        "km": 55
+      },
+      {
+        "nome": "Santana de Parnaíba",
+        "km": 45
+      },
+      {
+        "nome": "Caieiras",
+        "km": 30
+      },
+      {
+        "nome": "Franco da Rocha",
+        "km": 35
+      },
+      {
+        "nome": "Francisco Morato",
+        "km": 45
+      },
+      {
+        "nome": "Mairiporã",
+        "km": 25
+      },
+      {
+        "nome": "Atibaia",
+        "km": 55
+      },
+      {
+        "nome": "Bom Jesus dos Perdões",
+        "km": 65
+      },
+      {
+        "nome": "Nazaré Paulista",
+        "km": 70
+      },
+      {
+        "nome": "Bragança Paulista",
+        "km": 80
+      },
+      {
+        "nome": "Piracaia",
+        "km": 85
+      },
+      {
+        "nome": "Campinas",
+        "km": 100
+      },
+      {
+        "nome": "Sumaré",
+        "km": 115
+      },
+      {
+        "nome": "Hortolândia",
+        "km": 115
+      },
+      {
+        "nome": "Paulínia",
+        "km": 120
+      },
+      {
+        "nome": "Jaguariúna",
+        "km": 120
+      },
+      {
+        "nome": "Amparo",
+        "km": 120
+      },
+      {
+        "nome": "Indaiatuba",
+        "km": 105
+      },
+      {
+        "nome": "Salto",
+        "km": 100
+      },
+      {
+        "nome": "Itu",
+        "km": 95
+      },
+      {
+        "nome": "Araçariguama",
+        "km": 60
+      },
+      {
+        "nome": "São Roque",
+        "km": 75
+      },
+      {
+        "nome": "Sorocaba",
+        "km": 105
+      }
+    ]
+  },
+  "envio": {
+    "url_apps_script": "",
+    "email_strahl": "marketing@strahl.com"
+  },
+  "contato": {
+    "nome": "Ismael Soares",
+    "whatsapp": "5511960381672",
+    "fone": "(11) 96038-1672",
+    "email": "marketing@strahl.com"
+  },
+  "prazo_padrao": "10 dias úteis após a confirmação (sujeito a estoque)",
+  "precos_ja_com_desconto": true
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simule seu Pedido | Revenda STRAHL</title>
+<meta name="description" content="Simulador de pedido para lojas e revendas: monte seu pedido com o catálogo STRAHL e o desconto de revenda.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-strahl.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pedido.css?v=2">
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="index.html" class="marca"><img src="assets/img/logo-strahl.png" alt="STRAHL"><span>Simule seu pedido<b>Condição de revenda</b></span></a>
+    <ol class="etapas" aria-label="Etapas">
+      <li data-etapa="produtos" class="on"><i>1</i>Produtos</li>
+      <li data-etapa="cadastro"><i>2</i>Cadastro</li>
+      <li data-etapa="entrega"><i>3</i>Entrega e pagamento</li>
+      <li data-etapa="envio"><i>4</i>Envio</li>
+    </ol>
+  </div>
+</header>
+
+<div class="wrap layout" id="tela-pedido">
+  <main>
+    <!-- 1. Produtos -->
+    <section class="card" id="sec-produtos">
+      <h2><span class="n">1</span> Escolha os produtos</h2>
+      <p class="ajuda">Busque pelo código ou pelo nome. Os preços já estão com o <b>desconto de revenda</b> sobre a Tabela STRAHL <span class="js-tabela"></span> (IPI à parte).</p>
+      <div class="busca">
+        <input id="q" type="search" placeholder="Ex.: plugue 32A 3P+T, tomada 220V, 4079, caixa de medição…" autocomplete="off" aria-label="Buscar produto">
+      </div>
+      <div class="chips" id="cats"></div>
+      <div class="filtros hidden" id="filtros-tp"></div>
+      <div class="res-topo"><span id="contagem"></span><button class="link" id="limpar">Limpar busca</button></div>
+      <div id="resultados" class="resultados"></div>
+      <details class="livre">
+        <summary>Não encontrou? Descreva o que precisa</summary>
+        <div class="linha">
+          <label class="campo grow">Descrição <input id="livre-texto" placeholder="modelo, pólos, corrente, tensão, IP, cor, aplicação…"></label>
+          <label class="campo qtd">Qtd. <input id="livre-qtd" type="number" min="1" value="1"></label>
+          <button class="btn sec" id="livre-add" type="button">Adicionar</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. Cadastro -->
+    <section class="card" id="sec-cadastro">
+      <h2><span class="n">2</span> Cadastro da empresa</h2>
+      <p class="ajuda">Digite o CNPJ: buscamos razão social e endereço automaticamente na Receita Federal. Confira e complete.</p>
+      <form id="form-cadastro" autocomplete="on" novalidate>
+        <div class="grid">
+          <label class="campo">CNPJ * <span class="dica" id="cnpj-status"></span>
+            <input id="cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required></label>
+          <label class="campo">Inscrição estadual <input id="ie" name="ie" placeholder="ou ISENTO"></label>
+          <label class="campo span2">Razão social * <input id="razao" name="razao" required></label>
+          <label class="campo">Nome fantasia <input id="fantasia" name="fantasia"></label>
+          <label class="campo">Tipo de empresa *
+            <select id="segmento" name="segmento" required>
+              <option value="">Selecione…</option>
+              <option>Loja de materiais elétricos</option>
+              <option>Loja de materiais de construção</option>
+              <option>Home center</option>
+              <option>Revenda / distribuidora de materiais elétricos</option>
+              <option>Instaladora / prestadora de serviços</option>
+              <option>Outro</option>
+            </select></label>
+          <label class="campo">CEP * <span class="dica" id="cep-status"></span><input id="cep" name="cep" inputmode="numeric" placeholder="00000-000" required></label>
+          <label class="campo span2">Endereço (rua/avenida) * <input id="logradouro" name="logradouro" required></label>
+          <label class="campo">Número * <input id="numero" name="numero" required></label>
+          <label class="campo">Complemento <input id="complemento" name="complemento"></label>
+          <label class="campo">Bairro * <input id="bairro" name="bairro" required></label>
+          <label class="campo">Cidade * <input id="cidade" name="cidade" required></label>
+          <label class="campo">UF * <input id="uf" name="uf" maxlength="2" required></label>
+        </div>
+        <h3>Contato</h3>
+        <div class="grid">
+          <label class="campo">Nome do comprador * <input id="contato" name="contato" autocomplete="name" required></label>
+          <label class="campo">Cargo <input id="cargo" name="cargo"></label>
+          <label class="campo">WhatsApp / telefone * <input id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+          <label class="campo">E-mail * <input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label class="campo span2">E-mail para nota fiscal (XML/boleto) <input id="email_nf" name="email_nf" type="email" placeholder="se for diferente do e-mail acima"></label>
+        </div>
+        <input type="text" name="site" id="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
+    </section>
+
+    <!-- 3. Entrega e pagamento -->
+    <section class="card" id="sec-entrega">
+      <h2><span class="n">3</span> Entrega e pagamento</h2>
+      <div class="opcoes" id="op-frete">
+        <label class="opcao"><input type="radio" name="frete" value="CIF" checked>
+          <span><b>Entrega STRAHL na minha loja (CIF)</b><small id="cif-info">Frete calculado pelo valor do pedido e pela cidade.</small></span></label>
+        <label class="opcao"><input type="radio" name="frete" value="FOB">
+          <span><b>Frete por minha conta (FOB)</b><small>Retiro na fábrica (São Paulo, zona norte) ou envio minha transportadora.</small></span></label>
+      </div>
+      <div class="grid" id="cidade-frete-box">
+        <label class="campo">Cidade de entrega
+          <select id="cidade-frete"></select></label>
+        <label class="campo hidden" id="transp-box">Transportadora (se houver) <input id="transportadora"></label>
+      </div>
+      <div class="frete-res" id="frete-res"></div>
+
+      <h3>Condição de pagamento preferida</h3>
+      <div class="opcoes" id="op-pag"></div>
+      <p class="ajuda">A condição é liberada após a análise de crédito do cadastro.</p>
+
+      <label class="campo">Observações para a STRAHL (opcional)
+        <textarea id="obs" rows="3" placeholder="Prazo desejado, horário de recebimento, dúvidas…"></textarea></label>
+    </section>
+
+    <!-- 4. Envio -->
+    <section class="card" id="sec-envio">
+      <h2><span class="n">4</span> Revise e envie</h2>
+      <div id="revisao"></div>
+      <label class="aceite"><input type="checkbox" id="aceite"> Entendo que este é um <b>pedido sujeito a confirmação</b>: preços, impostos (ICMS-ST), frete, estoque, prazo de entrega e condição de pagamento serão confirmados pela STRAHL após a análise do cadastro.</label>
+      <label class="aceite"><input type="checkbox" id="lgpd"> Autorizo a STRAHL a usar estes dados para análise de cadastro e atendimento comercial (LGPD).</label>
+      <p class="erro" id="erro"></p>
+      <div class="acoes">
+        <button class="btn pri grande" id="btn-enviar" type="button">Enviar pedido para análise</button>
+        <button class="btn sec" id="btn-imprimir" type="button">Imprimir / salvar PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="resumo" id="resumo">
+    <div class="card carrinho">
+      <h3>Seu pedido <span class="badge" id="qtd-itens">0</span></h3>
+      <div id="itens"></div>
+      <div id="totais"></div>
+      <button class="btn pri" id="btn-ir" type="button">Continuar</button>
+      <button class="link" id="btn-limpar-pedido" type="button">Limpar pedido</button>
+    </div>
+    <div class="card ajuda-card">
+      <b>Precisa de ajuda?</b>
+      <a class="js-whats" href="#">Falar com o consultor no WhatsApp</a>
+    </div>
+  </aside>
+</div>
+
+<div class="barra-mob" id="barra-mob">
+  <div><small id="mob-itens">0 itens</small><b id="mob-total">R$ 0,00</b></div>
+  <button class="btn pri" id="mob-ver" type="button">Ver pedido</button>
+</div>
+
+<!-- Confirmação -->
+<div class="wrap hidden" id="tela-ok">
+  <section class="card ok">
+    <div class="check">✓</div>
+    <h2>Pedido <span id="ok-numero"></span> recebido!</h2>
+    <p id="ok-msg">Enviamos o resumo para <b id="ok-email"></b>. Nossa equipe vai analisar o cadastro e o estoque e você receberá a <b>confirmação com prazo de entrega e condição de pagamento liberada</b>.</p>
+    <div class="aviso" id="ok-teste"></div>
+    <div class="acoes centro">
+      <button class="btn sec" id="ok-imprimir" type="button">Imprimir / salvar PDF</button>
+      <a class="btn sec js-whats" href="#">Falar no WhatsApp</a>
+      <button class="btn pri" id="ok-novo" type="button">Fazer novo pedido</button>
+    </div>
+  </section>
+</div>
+
+<!-- Versão para impressão -->
+<div id="impressao" class="impressao"></div>
+
+<script src="pedido.js?v=2"></script>
+</body>
+</html>

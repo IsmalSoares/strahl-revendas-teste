@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pedido.css?v=2">
+<link rel="stylesheet" href="pedido.css?v=3">
 </head>
 <body>
 
@@ -118,13 +118,16 @@
     <section class="card" id="sec-envio">
       <h2><span class="n">4</span> Revise e envie</h2>
       <div id="revisao"></div>
-      <label class="aceite"><input type="checkbox" id="aceite"> Entendo que este é um <b>pedido sujeito a confirmação</b>: preços, impostos (ICMS-ST), frete, estoque, prazo de entrega e condição de pagamento serão confirmados pela STRAHL após a análise do cadastro.</label>
-      <label class="aceite"><input type="checkbox" id="lgpd"> Autorizo a STRAHL a usar estes dados para análise de cadastro e atendimento comercial (LGPD).</label>
+      <label class="aceite"><input type="checkbox" id="aceite"> <span>Entendo que este é um <b>pedido sujeito a confirmação</b>: preços, impostos (ICMS-ST), frete, estoque, prazo de entrega e condição de pagamento serão confirmados pela STRAHL após a análise do cadastro.</span></label>
+      <label class="aceite"><input type="checkbox" id="lgpd"> <span>Autorizo a STRAHL a usar estes dados para análise de cadastro e atendimento comercial (LGPD).</span></label>
       <p class="erro" id="erro"></p>
-      <div class="acoes">
-        <button class="btn pri grande" id="btn-enviar" type="button">Enviar pedido para análise</button>
-        <button class="btn sec" id="btn-imprimir" type="button">Imprimir / salvar PDF</button>
+      <h3 class="envio-tit">Como prefere enviar o pedido?</h3>
+      <div class="acoes envio-opcoes">
+        <button class="btn pri grande" id="btn-enviar" type="button">✉ Enviar por e-mail</button>
+        <button class="btn whats grande" id="btn-enviar-whats" type="button">Enviar pelo WhatsApp</button>
       </div>
+      <p class="envio-nota">Pelo WhatsApp, o pedido vai direto para o consultor. Nas duas opções você recebe uma <b>cópia por e-mail</b>.</p>
+      <div class="acoes"><button class="btn sec" id="btn-imprimir" type="button">Imprimir / salvar PDF</button></div>
     </section>
   </main>
 
@@ -155,6 +158,10 @@
     <h2>Pedido <span id="ok-numero"></span> recebido!</h2>
     <p id="ok-msg">Enviamos o resumo para <b id="ok-email"></b>. Nossa equipe vai analisar o cadastro e o estoque e você receberá a <b>confirmação com prazo de entrega e condição de pagamento liberada</b>.</p>
     <div class="aviso" id="ok-teste"></div>
+    <div class="ok-whats hidden" id="ok-whats">
+      <p>Se o WhatsApp não abriu sozinho, toque no botão para mandar o pedido ao consultor:</p>
+      <a class="btn whats grande" id="ok-whats-link" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+    </div>
     <div class="acoes centro">
       <button class="btn sec" id="ok-imprimir" type="button">Imprimir / salvar PDF</button>
       <a class="btn sec js-whats" href="#">Falar no WhatsApp</a>
@@ -166,6 +173,6 @@
 <!-- Versão para impressão -->
 <div id="impressao" class="impressao"></div>
 
-<script src="pedido.js?v=2"></script>
+<script src="pedido.js?v=3"></script>
 </body>
 </html>

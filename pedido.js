@@ -341,16 +341,21 @@ function montarPedido() {
   };
 }
 let ULTIMO = null;
-async function enviar() {
+async function enviar(canal) {
+  canal = canal === "whatsapp" ? "whatsapp" : "email";
   const v = validar();
   if (v) { $("#erro").textContent = v.msg; document.querySelector(v.alvo).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   $("#erro").textContent = "";
   const pedido = montarPedido();
+  pedido.canal = canal;
   ULTIMO = pedido;
   const url = CFG.envio.url_apps_script;
-  const btn = $("#btn-enviar");
-  if (!url) { concluir(pedido, true); return; }
-  btn.disabled = true; btn.textContent = "Enviando…";
+  const btn = canal === "whatsapp" ? $("#btn-enviar-whats") : $("#btn-enviar");
+  const rotulo = btn.textContent;
+  // A janela do WhatsApp precisa abrir no clique (senão o navegador bloqueia); o endereço entra depois do envio.
+  const janela = canal === "whatsapp" ? window.open("", "_blank") : null;
+  if (!url) { abrirWhats(janela, pedido); concluir(pedido, true); return; }
+  $$("#btn-enviar, #btn-enviar-whats").forEach((b) => (b.disabled = true)); btn.textContent = "Enviando…";
   try {
     const r = await fetch(url, { method: "POST", body: JSON.stringify(pedido) });
     const j = await r.json();
@@ -358,10 +363,30 @@ async function enviar() {
     if (j.numero) pedido.numero = j.numero;
     if (window.fbq) fbq("track", "Lead", { value: pedido.totais.total, currency: "BRL" });
     if (window.gtag) gtag("event", "generate_lead", { value: pedido.totais.total, currency: "BRL" });
+    abrirWhats(janela, pedido);
     concluir(pedido, false);
   } catch (e) {
+    if (janela) janela.close();
     $("#erro").innerHTML = `Não conseguimos enviar agora (${esc(e.message)}). Tente de novo ou <a href="${mailto(pedido)}">envie por e-mail</a>.`;
-  } finally { btn.disabled = false; btn.textContent = "Enviar pedido para análise"; }
+  } finally { $$("#btn-enviar, #btn-enviar-whats").forEach((b) => (b.disabled = false)); btn.textContent = rotulo; }
+}
+function textoWhats(p) {
+  const MAX = 25, e = p.empresa;
+  const l = [`Olá, ${(CFG.contato.nome || "").split(" ")[0] || "STRAHL"}! Enviei pelo site o pedido de revenda *${p.numero}*.`, "",
+    `*${e.razao}*`, `CNPJ ${e.cnpj} · ${e.cidade}/${e.uf}`, `${e.contato} · ${e.telefone}`, "", "*Itens*"];
+  for (const it of p.itens.slice(0, MAX)) l.push(`• ${it.qtd}x ${it.codigo || "A COTAR"} ${it.descricao.slice(0, 60)}${it.cotar ? "" : " = " + brl(it.total)}`);
+  if (p.itens.length > MAX) l.push(`• + ${p.itens.length - MAX} itens (lista completa no e-mail)`);
+  l.push("", `Total estimado: *${brl(p.totais.total)}*`, `Frete: ${p.entrega.modalidade === "FOB" ? "FOB (por minha conta)" : "CIF " + p.entrega.cidade + (p.entrega.frete_gratis ? " (grátis)" : "")}`, `Pagamento: ${p.pagamento}`);
+  if (p.observacoes) l.push(`Obs.: ${p.observacoes}`);
+  l.push("", `Cópia enviada para ${e.email}.`);
+  return l.join("\n");
+}
+function abrirWhats(janela, p) {
+  if (p.canal !== "whatsapp") { $("#ok-whats").classList.add("hidden"); return; }
+  const link = `https://wa.me/${CFG.contato.whatsapp}?text=${encodeURIComponent(textoWhats(p))}`;
+  $("#ok-whats-link").href = link;
+  $("#ok-whats").classList.remove("hidden");
+  if (janela && !janela.closed) janela.location.href = link;
 }
 function textoPedido(p) {
   const l = [`Pedido ${p.numero} - ${p.empresa.razao} (${p.empresa.cnpj})`, `${p.empresa.cidade}/${p.empresa.uf} · ${p.empresa.contato} · ${p.empresa.telefone} · ${p.empresa.email}`, ""];
@@ -417,7 +442,7 @@ function etapaAtual() {
   for (const s of SECOES) if ($("#sec-" + s).getBoundingClientRect().top < 200) atual = s;
   $$(".etapas li").forEach((li) => { const i = SECOES.indexOf(li.dataset.etapa); li.classList.toggle("on", li.dataset.etapa === atual); li.classList.toggle("feito", i < SECOES.indexOf(atual)); });
   const prox = SECOES[SECOES.indexOf(atual) + 1];
-  $("#btn-ir").textContent = prox ? "Continuar" : "Enviar pedido";
+  $("#btn-ir").textContent = prox ? "Continuar" : "Escolher como enviar";
   $("#btn-ir").dataset.prox = prox || "";
 }
 const irPara = (s) => $("#sec-" + s).scrollIntoView({ behavior: "smooth", block: "start" });
@@ -453,11 +478,12 @@ function ligar() {
   $("#op-frete").addEventListener("change", (e) => { S.frete = e.target.value; salvar(); renderPedido(); });
   $("#cidade-frete").addEventListener("change", (e) => { S.cidadeFrete = e.target.value; e.target.classList.remove("invalido"); salvar(); renderPedido(); });
   $("#op-pag").addEventListener("change", (e) => { S.pagamento = e.target.value; salvar(); renderPedido(); });
-  $("#btn-enviar").addEventListener("click", enviar);
+  $("#btn-enviar").addEventListener("click", () => enviar("email"));
+  $("#btn-enviar-whats").addEventListener("click", () => enviar("whatsapp"));
   $("#btn-imprimir").addEventListener("click", () => { lerCadastro(); renderImpressao(); print(); });
   $("#ok-imprimir").addEventListener("click", () => { renderImpressao(ULTIMO); print(); });
   $("#ok-novo").addEventListener("click", () => location.reload());
-  $("#btn-ir").addEventListener("click", (e) => { const p = e.target.dataset.prox; if (p) irPara(p); else enviar(); });
+  $("#btn-ir").addEventListener("click", (e) => { const p = e.target.dataset.prox; if (p) irPara(p); else $(".envio-opcoes").scrollIntoView({ behavior: "smooth", block: "center" }); });
   $("#mob-ver").addEventListener("click", () => $("#resumo").scrollIntoView({ behavior: "smooth" }));
   $$(".etapas li").forEach((li) => li.addEventListener("click", () => irPara(li.dataset.etapa)));
   addEventListener("scroll", etapaAtual, { passive: true });

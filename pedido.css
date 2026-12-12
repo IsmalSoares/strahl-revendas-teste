@@ -36,6 +36,13 @@ a{color:var(--vermelho)}
 .btn.sec{background:#fff;color:var(--texto);border:1.5px solid var(--borda)}
 .btn.sec:hover{border-color:var(--vermelho);color:var(--vermelho)}
 .btn.grande{padding:17px 28px;font-size:.88rem}
+.btn.whats{background:#128c4a;color:#fff}
+.btn.whats:hover{background:#0e7a3f}
+.envio-tit{font-size:1rem;margin:22px 0 0}
+.envio-opcoes .btn{flex:1 1 220px}
+.envio-nota{font-size:.82rem;color:#5f6b7a;margin:10px 0 0}
+.ok-whats{background:#e9fbf0;border:1px solid #b5eccb;border-radius:var(--raio);padding:16px;margin:16px auto 0;max-width:520px}
+.ok-whats p{margin:0 0 12px;font-size:.9rem}
 .btn:disabled{opacity:.55;cursor:wait}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.82rem;font-family:inherit}
 
